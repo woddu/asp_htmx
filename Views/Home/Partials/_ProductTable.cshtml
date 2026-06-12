@@ -1,0 +1,75 @@
+@using aspHtmx.Data.DTO.Product
+@model IEnumerable<ProductDTO>
+
+@{
+    int start = Math.Max(1, ViewBag.CurrentPage - 5);
+    int end = Math.Min((int)ViewBag.TotalPages, ViewBag.CurrentPage + 5);
+}
+
+@if (!Model.Any())
+{
+    <div class="text-center text-muted py-4">
+        No results found
+    </div>
+}
+else
+{
+    <table class="table align-middle mb-0">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col" class="text-end">Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td class="text-end">@item.Price.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-center mt-3">
+        <nav>
+            <ul class="pagination">
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                        hx-get="@Url.Action("Index", "Home")?page=@(ViewBag.CurrentPage - 1)&search=@ViewBag.Search"
+                        hx-target="#table-container"
+                        >
+                            Prev
+                        </a>
+                    </li>
+                }
+                @for (int i = start; i <= end; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link"
+                        hx-get="@Url.Action("Index", "Home")?page=@i&search=@ViewBag.Search"
+                        hx-target="#table-container"
+                        hx-swap="innerHTML"
+                        >
+                            @i
+                        </a>
+                    </li>
+                }
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                        hx-get="@Url.Action("Index", "Home")?page=@(ViewBag.CurrentPage + 1)&search=@ViewBag.Search"
+                        hx-target="#table-container"
+                        >
+                            Next
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+}

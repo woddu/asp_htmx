@@ -1,0 +1,38 @@
+@using aspHtmx.Data.DTO.Product
+@model List<ProductDTO>
+<style>
+    #product-list .handle{cursor: grab;}
+    .position-relative .position-absolute {display: none;}
+    .position-relative:focus-within .position-absolute {display: block;}
+</style>
+
+<div id="product-list" class="row g-3">
+
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4" data-id="@item.Id">
+            <div class="card shadow-sm p-3 h-100">
+                <div class="card-body">
+                <div class="handle text-end">≡</div>
+                    <h5>@item.Name</h5>
+                    <p class="mb-0">₱@item.Price</p>
+                    
+                    <div class="position-relative">
+                        <input  type="text"
+                                class="form-control form-control-md"
+                                name="search"
+                                placeholder="Search attributes..."
+                                hx-get="@Url.Action("ProductAttributes", "Home")"
+                                hx-trigger="keyup changed delay:300ms"
+                                hx-target="#attribute-dropdown-@item.Id"
+                                hx-indicator="#loading"
+                                autocomplete="off" />
+                        <div id="loading" style="display:none;">Loading...</div>
+                        <div id="attribute-dropdown-@item.Id" class="position-absolute w-100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+</div>

@@ -1,0 +1,25 @@
+@using aspHtmx.Data.DTO.Schedule
+@model List<ScheduleDTO>
+
+<div class="row">
+    @for (int hour = 8; hour <= 18; hour++)
+    {
+        <div class="col border time-slot"
+             data-time="@hour:00"
+             ondrop="drop(event)"
+             ondragover="allowDrop(event)">
+
+            <strong>@hour:00</strong>
+
+            @foreach (var item in Model.Where(i => i.Start.Hour == hour))
+            {
+                <div class="card p-2 mt-2 draggable"
+                     draggable="true"
+                     ondragstart="drag(event)"
+                     data-id="@item.Id">
+                    @item.Title
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,44 @@
+@using aspHtmx.Data.DTO.Product
+@model List<ProductDTO>
+
+@{
+    ViewData["Title"] = "Cards";
+    Layout = "~/Views/Shared/_FalconLayout.cshtml";
+}
+
+<div id="cards-container">
+    <partial name="Partials/_ProductCards" model="Model" />
+</div>
+
+@section Scripts
+{
+    <script>
+        function initSortable() {
+            const el = document.getElementById('product-list');
+
+            if (!el) return;
+
+            new Sortable(el, {
+                handle: '.handle',
+                animation: 150,
+                onEnd: function () {
+                    const ids = Array.from(el.children)
+                        .map(x => x.getAttribute("data-id"));
+
+                    htmx.ajax('POST', '@Url.Action("Reorder", "Home")', {
+                        target: '#cards-container',
+                        swap: 'innerHTML',
+                        values: { ids: ids }
+                    });
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", initSortable);
+        
+        document.body.addEventListener('htmx:afterSettle', function (evt) {
+            initSortable();
+        });
+
+    </script>
+}

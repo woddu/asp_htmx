@@ -1,0 +1,69 @@
+﻿@using aspHtmx.Data.DTO.Product
+@model IEnumerable<ProductDTO>
+
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_FalconLayout.cshtml";
+}
+<div class="card mb-3">
+    <div class="card-body">
+        <h2>Welcome</h2>
+        <p class="mb-0">Learn about building Web apps with ASP.NET Core</p>
+        <a class="btn btn-link btn-sm ps-0 mt-2" href="https://learn.microsoft.com/aspnet/core">
+            ASP.NET Core
+            <svg class="svg-inline--fa fa-chevron-right fa-w-10 ms-1 fs-11" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-right" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" data-fa-i2svg=""><path fill="currentColor" d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"></path></svg>
+        </a>
+    </div>
+</div>
+
+
+<div class="row g-0">
+
+    <div>
+        <div class="card">
+            <div class="card-body">
+                <div class="search-box col-md-6">
+                    <form class="position-relative" data-bs-toggle="search" data-bs-display="static">
+                        <input  class="form-control search-input fuzzy-search" 
+                                type="search" 
+                                name="Search"
+                                placeholder="Search products..." 
+                                aria-label="Search" 
+                                autocomplete="off"
+                                hx-get="@Url.Action("Index", "Home")"
+                                hx-trigger="keyup changed delay:300ms"
+                                hx-target="#table-container"
+                                hx-push-url="false" />
+                        <span class="fas fa-search search-box-icon"></span>
+                    </form>
+                </div>
+
+                <div id="table-container" 
+                     class="table-responsive shadow-sm rounded p-3">
+                    <partial name="Partials/_ProductTable" model="Model" />
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts
+{
+    <script>
+        document.body.addEventListener('htmx:afterSwap', function (evt) {
+
+            // only run for your target container
+            if (evt.target.id === "table-container") {
+
+                let el = document.getElementById("table-container");
+
+                el.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center",   // ✅ center vertically
+                    inline: "nearest"
+                });
+            }
+        });
+    </script>
+}

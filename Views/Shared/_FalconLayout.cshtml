@@ -1,0 +1,222 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <script type="importmap"></script>
+    <script src="~/js/config.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js"
+            integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
+            crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <link rel="stylesheet" href="~/css/simplebar.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/htmx_test.styles.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+          rel="stylesheet">
+
+    @await RenderSectionAsync("Styles", required: false)
+    <link rel="stylesheet" href="~/css/theme.min.css" asp-append-version="true" />
+    <style>
+        .raleway-font {
+        font-family: "Raleway", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 800;
+        font-style: bold;
+        }
+
+        @@media(min-width: 1200px) {
+        .navbar-brand.onside {
+        /*display: none !important;*/
+        z-index: -112;
+        }
+
+        .navbar-vertical-collapsed .navbar-brand.onside {
+        /*display: block !important;*/
+        z-index: 99999;
+        }
+        }
+
+        .navbar .avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="main" id="top" hx-boost="true">
+        <div class="container-fluid" data-layout="container">
+
+            <nav class="navbar navbar-light navbar-vertical navbar-expand-xl">
+
+                <div class="d-flex align-items-center">
+                    <div class="toggle-icon-wrapper">
+                        <button class="btn navbar-toggler-humburger-icon navbar-vertical-toggle"
+                                data-bs-toggle="tooltip" data-bs-placement="left" title="Toggle Navigation"><span
+                            class="navbar-toggle-icon"><span class="toggle-line"></span></span>
+                        </button>
+                    </div>
+
+                    <a class="navbar-brand onside">
+                        <div class="d-flex align-items-center py-3">
+                            <span class="raleway-font text-primary">@ViewData["Title"]</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="collapse navbar-collapse" id="navbarVerticalCollapse">
+                    <div class="navbar-vertical-content scrollbar">
+                        <ul class="navbar-nav flex-column mb-3" id="navbarVerticalNav">
+                            <li class="nav-item">
+                                <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
+                                    <div class="col-auto navbar-vertical-label">LMS</div>
+                                    <div class="col ps-0">
+                                        <hr class="mb-0 navbar-vertical-divider" />
+                                    </div>
+                                </div>
+
+                                <a class="nav-link @((Context.Request.Path == "/") ? "active" : "")" asp-area=""
+                                    asp-controller="Home" asp-action="Index" role="button">
+                                    <div class="d-flex align-items-center">
+                                        <span class="nav-link-icon"><span class="fas fa-home"></span></span>
+                                        <span class="nav-link-text ps-1">Home</span>
+                                    </div>
+                                </a>
+
+                                <a class="nav-link @((Context.Request.Path.Value?.ToLower() == "/home/privacy") ? "active" : "")"
+                                    asp-area="" asp-controller="Home" asp-action="Privacy" role="button">
+                                    <div class="d-flex align-items-center">
+                                        <span class="nav-link-icon"><span class="fas fa-user-shield"></span></span>
+                                        <span class="nav-link-text ps-1">Privacy</span>
+                                    </div>
+                                </a>
+
+                                <a class="nav-link @((Context.Request.Path.Value?.ToLower() == "/home/cards") ? "active" : "")"
+                                    asp-area="" asp-controller="Home" asp-action="Cards" role="button">
+                                    <div class="d-flex align-items-center">
+                                        <span class="nav-link-icon"><span class="fas fa-user-shield"></span></span>
+                                        <span class="nav-link-text ps-1">Cards</span>
+                                    </div>
+                                </a>
+
+                                <a class="nav-link @((Context.Request.Path.Value?.ToLower() == "/home/scheduleeditor") ? "active" : "")"
+                                    asp-area="" asp-controller="Home" asp-action="ScheduleEditor" role="button">
+                                    <div class="d-flex align-items-center">
+                                        <span class="nav-link-icon"><span class="fas fa-user-shield"></span></span>
+                                        <span class="nav-link-text ps-1">ScheduleEditor</span>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="content">
+                <nav class="navbar navbar-light navbar-glass navbar-top navbar-expand">
+                    <button class="btn navbar-toggler-humburger-icon navbar-toggler me-1 me-sm-3" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#navbarVerticalCollapse"
+                            aria-controls="navbarVerticalCollapse" aria-expanded="false"
+                            aria-label="Toggle Navigation"><span class="navbar-toggle-icon"><span
+                        class="toggle-line"></span></span>
+                    </button>
+
+                    <div class="navbar-brand me-1 me-sm-3">
+                        <span class="raleway-font text-primary">@ViewData["Title"]</span>
+                    </div>
+
+                    <ul class="navbar-nav navbar-nav-icons ms-auto flex-row align-items-center">
+                        <li class="nav-item dropdown" hx-boost="false">
+                            <button type="button" class="nav-link pe-0 ps-2 d-flex align-items-center" id="navbarDropdownUser"
+                                role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                
+                                <div class="avatar avatar-xl me-1">
+                                    <span class="fas fa-user"></span>
+                                </div>
+                                @if (SignInManager.IsSignedIn(User))
+                                {
+                                    <span class="fw-bold">@User.Identity?.Name</span>
+                                }
+
+                            </button>
+                            <div class="dropdown-menu dropdown-caret dropdown-caret dropdown-menu-end py-0"
+                                    aria-labelledby="navbarDropdownUser">
+                                <div class="bg-white dark__bg-1000 rounded-2 py-2">
+                                    @if (SignInManager.IsSignedIn(User))
+                                    {
+                                        <a class="dropdown-item" href="pages/user/profile.html">Profile &amp; account</a>
+                                        <div class="dropdown-divider"></div>
+                                        <form asp-area="Identity" asp-page="/Account/Logout"
+                                                asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                                            <button type="submit" class="dropdown-item">Logout</button>
+                                        </form>
+                                    }
+                                    else 
+                                    {
+                                        <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Register">Register</a>
+                                        <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Login">Login</a>    
+                                    }
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                @RenderBody()
+            </div>
+        </div>
+    </main>
+
+    <div class="d-flex">
+        <div id="myToast" class="toast align-items-center text-white bg-primary border-0 border-0 position-fixed bottom-0 end-0 m-5 z-3" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex flex-between-center">
+                <div class="toast-body text-bg-primary">
+                </div>
+                <div data-bs-theme="dark"><button class="btn-close me-2 m-auto" type="button" data-bs-dismiss="toast" aria-label="Close"></button></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @* <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script> *@
+    <script src="~/js/popper.min.js" asp-append-version="true"></script>
+    @* <script src="~/js/bootstrap.min.js" asp-append-version="true"></script> *@
+    <script>
+        if (!window.vendorScriptsLoaded) {
+            window.vendorScriptsLoaded = true;
+            var bootstrap = document.createElement("script");
+            bootstrap.src = "@Url.Content("~/js/bootstrap.min.js")";
+            document.head.appendChild(bootstrap);
+        }
+    </script>
+    
+    <script src="~/js/anchor.min.js" asp-append-version="true"></script>
+    <script src="~/js/is.min.js" asp-append-version="true"></script>
+    <script src="~/js/echarts.min.js" asp-append-version="true"></script>
+    <script src="~/js/all.min.js" asp-append-version="true"></script>
+    <script src="~/js/lodash.min.js" asp-append-version="true"></script>
+    <script src="~/js/list.min.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script src="~/js/theme.js" asp-append-version="true"></script>
+    
+    <script>
+        document.body.addEventListener("htmx:afterSwap", (evt) => {
+            evt.target.querySelectorAll(".dropdown-toggle").forEach(el => {
+                bootstrap.Dropdown.getOrCreateInstance(el);
+            });
+        });
+    </script>
+</body>
+
+</html>

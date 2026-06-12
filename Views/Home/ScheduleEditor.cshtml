@@ -1,0 +1,46 @@
+@using aspHtmx.Data.DTO.Schedule
+@model List<ScheduleDTO>
+
+@{
+    ViewData["Title"] = "Schedule Editor";
+    Layout = "~/Views/Shared/_FalconLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <h3>Scheduler</h3>
+
+    <partial name="Partials/_SchedulerGrid" model="Model" />
+</div>
+
+@section Scripts
+{
+    <script>
+        function initSortable() {
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                new Sortable(slot, {
+                    group: 'schedule',
+                    animation: 150,
+                    onEnd: function (evt) {
+                        let id = evt.item.dataset.id;
+                        let newTime = evt.to.dataset.time;
+
+                        //htmx.ajax('POST', '/Scheduler/UpdateSchedule', {
+                        //    target: '#scheduler',
+                        //    swap: 'innerHTML',
+                        //    values: {
+                        //        id: id,
+                        //        newStart: newTime
+                        //    }
+                        //});
+                    }
+                });
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", initSortable);
+        
+        document.body.addEventListener('htmx:afterSettle', function (evt) {
+            initSortable();
+        });
+    </script>
+}

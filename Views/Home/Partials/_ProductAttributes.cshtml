@@ -1,0 +1,27 @@
+@using aspHtmx.Data.DTO.Product.Attribute
+@model List<ProductAttributeDTO>
+
+@if (Model.Any())
+{
+    <ul class="dropdown-menu show" style="display:block; position:relative;">
+        @foreach (var attr in Model)
+        {
+            <li>
+                <a href="#"
+                   class="dropdown-item"
+                   hx-get="/YourController/SelectAttribute/@attr.Id"
+                   hx-target="#selected-attribute">
+                    @attr.Name
+                </a>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <ul class="dropdown-menu show" style="display:block; position:relative;">
+        <li>
+            <span class="dropdown-item text-muted">No results found</span>
+        </li>
+    </ul>
+}
