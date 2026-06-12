@@ -1,7 +1,7 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace aspHtmx.Data.Migrations
+namespace asp_htmx.Data.Migrations
 {
     public partial class CreateIdentitySchema : Migration
     {

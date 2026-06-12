@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>aspnet-aspHtmx-9ef36390-c96b-4a37-9cd8-d02b5309b7f3</UserSecretsId>
+    <UserSecretsId>aspnet-asp_htmx-9ef36390-c96b-4a37-9cd8-d02b5309b7f3</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

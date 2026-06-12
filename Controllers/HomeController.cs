@@ -1,12 +1,12 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using aspHtmx.Models;
+using asp_htmx.Models;
 using Microsoft.Extensions.Caching.Memory;
-using aspHtmx.Data.DTO.Product;
-using aspHtmx.Data.DTO.Product.Attribute;
-using aspHtmx.Data.DTO.Schedule;
+using asp_htmx.Data.DTO.Product;
+using asp_htmx.Data.DTO.Product.Attribute;
+using asp_htmx.Data.DTO.Schedule;
 
-namespace aspHtmx.Controllers;
+namespace asp_htmx.Controllers;
 
 public class HomeController(IMemoryCache cache) : BaseController
 {

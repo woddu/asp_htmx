@@ -1,4 +1,4 @@
-namespace aspHtmx.Models;
+namespace asp_htmx.Models;
 
 public class ErrorViewModel
 {

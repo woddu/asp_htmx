@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace aspHtmx.Controllers;
+namespace asp_htmx.Controllers;
 
 public abstract class BaseController : Controller
 {
